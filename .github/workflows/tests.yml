@@ -1,0 +1,24 @@
+name: Module checks
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PHP test runtime
+        run: docker build -t amani-stock-test -f tests/Dockerfile .
+      - name: Start disposable test database
+        run: |
+          docker run -d --name amani-stock-db -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -e MARIADB_DATABASE=amani_test mariadb:10.11
+          for attempt in $(seq 1 30); do
+            if docker exec amani-stock-db healthcheck.sh --connect --innodb_initialized; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Syntax, domain, rendering and permission checks
+        run: |
+          bash tests/run.sh
+          node --check modules/amani_stock/assets/stock.js
+      - name: Clean test database
+        if: always()
+        run: docker rm -fv amani-stock-db
