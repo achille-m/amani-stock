@@ -4,12 +4,15 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /** Domain and persistence layer. SQL bindings work with CodeIgniter 3 and the integration-test adapter. */
 class Amani_stock_service
 {
+    const EXTERNAL_TRANSACTION_API = 1;
+    private $transactionOwner;
     private $db;
     private $prefix;
     private $actor;
 
     public function __construct($params)
     {
+        $this->transactionOwner = $params['transaction_owner'] ?? true;
         $this->db = $params['db'];
         $this->prefix = $params['prefix'];
         $this->actor = (int) $params['staff_id'];
@@ -29,6 +32,8 @@ class Amani_stock_service
 
     private function transaction($callback)
     {
+        // A coordinator on the same connection owns commit/rollback for linked business operations.
+        if (!$this->transactionOwner) { return $callback(); }
         $debug = $this->db->db_debug;
         $this->db->db_debug = false;
         if (!$this->db->trans_begin()) {

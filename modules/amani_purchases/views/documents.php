@@ -1,0 +1,4 @@
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<div class="panel_s"><div class="panel-body"><h4><?= _l('ap_'.($kind==='request'?'requests':'orders')) ?></h4><?php if($kind==='request' && $can['request']): ?><a class="btn btn-info mbot20" href="<?= admin_url('amani_purchases/form/request') ?>"><?= _l('ap_new_request') ?></a><?php endif; ?><?php if($kind==='order'): ?><p class="text-muted"><?= _l('ap_order_from_request') ?></p><?php endif; ?>
+<?php $this->load->view('amani_purchases/document_table',['documents'=>$documents]); ?>
+<div class="ap-actions"><?php if($page_number>1): ?><a href="<?= admin_url('amani_purchases/documents/'.$kind.'?page='.($page_number-1)) ?>"><?= _l('ap_previous') ?></a><?php endif; ?><?php if(count($documents)>50): ?><a href="<?= admin_url('amani_purchases/documents/'.$kind.'?page='.($page_number+1)) ?>"><?= _l('ap_next') ?></a><?php endif; ?></div></div></div>

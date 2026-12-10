@@ -1,0 +1,5 @@
+<?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<div class="ap-kpis"><?php foreach(['pending','open_orders','unpaid','overdue'] as $key): ?><div><span><?= _l('ap_'.$key) ?></span><strong><?= $key==='unpaid'?number_format((float)$stats[$key],2).' '.html_escape($currency):(int)$stats[$key] ?></strong></div><?php endforeach; ?></div>
+<div class="ap-actions"><?php if($can['request']): ?><a class="btn btn-info" href="<?= admin_url('amani_purchases/form/request') ?>"><?= _l('ap_new_request') ?></a><?php endif; ?><?php if(is_admin()): ?><a class="btn btn-default" href="<?= admin_url('amani_purchases/policies') ?>"><?= _l('ap_configure') ?></a><?php endif; ?></div>
+<?php if(!$stock_ready): ?><div class="alert alert-warning"><?= _l('ap_stock_upgrade_help') ?></div><?php endif; ?>
+<div class="panel_s"><div class="panel-body"><h4><?= _l('ap_my_approvals') ?></h4><p class="text-muted"><?= _l('ap_approvals_help') ?></p><?php $this->load->view('amani_purchases/document_table',['documents'=>array_merge($requests,$orders)]); ?></div></div>

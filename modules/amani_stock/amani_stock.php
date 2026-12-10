@@ -3,7 +3,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /*
 Module Name: AMANI STOCK
 Description: Entrepôts, entrées, sorties, transferts et inventaires pour Perfex CRM.
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 3.4.1
 */
 

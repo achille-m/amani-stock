@@ -1,4 +1,4 @@
-# AMANI STOCK 1.0.0 — version de développement
+# AMANI STOCK 1.0.1 — version de développement
 
 Cible : Perfex CRM 3.4.1. Copier ce dossier sous `modules/amani_stock`, activer le module puis configurer les permissions des collaborateurs. Installer d'abord sur une copie de test de Perfex.
 

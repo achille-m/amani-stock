@@ -1,8 +1,10 @@
-# AMANI STOCK
+# AMANI STOCK et AMANI ACHATS
+
+**Nouveau : [AMANI ACHATS](modules/amani_purchases/README.md)** — fournisseurs, demandes, validations, commandes, réceptions intégrées, factures et paiements enregistrés. [Installation](docs/achats/INSTALLATION.md) · [Guide pas à pas](docs/achats/UTILISATION.md). Les réceptions nécessitent STOCK **1.0.1**.
 
 Module autonome de gestion de stock, destiné à **Perfex CRM 3.4.1**. Développé à partir de l'analyse du module AMANI POS 0.3.1 fourni pour ce projet : conventions de modules Perfex, articles du catalogue `items`, entrepôts, mouvements et coût moyen pondéré.
 
-**Version 1.0.0 de développement : installation en environnement de test avant production.** Le moteur et ses transactions sont vérifiés sur MariaDB ; le noyau propriétaire Perfex 3.4.1 n'est pas inclus et la recette dans Perfex reste à réaliser.
+**Versions de développement : STOCK 1.0.1 et ACHATS 1.0.0. Installer en environnement de test avant production.** Le moteur et ses transactions sont vérifiés sur MariaDB ; le noyau propriétaire Perfex 3.4.1 n'est pas inclus et la recette dans Perfex reste à réaliser.
 
 ## Fonctionnalités
 
