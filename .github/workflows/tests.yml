@@ -19,6 +19,7 @@ jobs:
         run: |
           bash tests/run.sh
           node --check modules/amani_stock/assets/stock.js
+          node --check modules/amani_purchases/assets/purchases.js
       - name: Clean test database
         if: always()
         run: docker rm -fv amani-stock-db
